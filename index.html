@@ -1,75 +1,302 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Kurenomiya · персональное портфолио, разработка, игры и визуальный дизайн.">
-<title>KURENOMIYA · Portfolio</title>
-<style>
-:root { color-scheme: dark; --panel: #22241f; --line: #41443a; --muted: #bbbdb2; --accent: #cbd9bb; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #191b17; color: #eeeee4; font: 16px/1.6 "Trebuchet MS", Arial, sans-serif; }
-a { color: inherit; text-underline-offset: .25em; }
-button { font: inherit; color: inherit; cursor: pointer; }
-button, .btn { border: 1px solid var(--line); background: transparent; padding: .5rem .85rem; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-header { border-bottom: 1px solid var(--line); }
-nav, main, footer { width: min(1120px, calc(100% - 44px)); margin: auto; }
-nav, .navlinks, footer { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-nav, footer { justify-content: space-between; padding: 1rem 0; }
-.brand { font-weight: bold; text-decoration: none; }
-.brand span { display: none; }
-.navlinks { font-size: .9rem; }
-.hero { padding: clamp(4rem, 11vw, 8rem) 0; }
-h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.05; }
-h1 { font-size: clamp(2.4rem, 10.1vw, 8rem); margin: .15em 0; }
-h2 { font-size: clamp(2rem, 5vw, 3.7rem); margin: 0 0 .45em; }
-h3 { margin: .4rem 0; font-size: 1.3rem; }
-.lead { max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
-.btn { display: inline-block; background: var(--accent); color: #191b17; text-decoration: none; }
-section { padding: 3rem 0; border-top: 1px solid var(--line); }
-.eyebrow, .tag { color: var(--muted); font-size: .8rem; letter-spacing: .08em; }
-.work-list { padding: 0; margin: 0; list-style: none; }
-.work-list li { border-bottom: 1px solid var(--line); }
-.work-list a { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; }
-.work-id { color: var(--muted); }
-.contact { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
-.skills { display: flex; flex-wrap: wrap; gap: .45rem; }
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.skills span { border: 1px solid var(--line); padding: .25rem .55rem; }
-footer { border-top: 1px solid var(--line); color: var(--muted); }
-dialog { width: min(540px, calc(100% - 32px)); background: var(--panel); border: 1px solid var(--line); color: inherit; padding: 1.5rem; }
-dialog::backdrop { background: #000a; }
-#close { float: right; }
-.top-button { position: fixed; bottom: 1rem; right: 1rem; z-index: 3; background: var(--panel); visibility: hidden; }
-.top-button.show { visibility: visible; }
-[hidden] { display: none !important; }
-@media (max-width: 680px) { .about { grid-template-columns: 1fr; } }
-</style></head>
-<body><button class="top-button" aria-label="Back to top">↑</button><header><nav><a class="brand" href="#"><span>K.</span> KURENOMIYA</a><div class="navlinks"><a href="#workshop">Работы</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a><button class="lang" id="language" aria-label="Switch language">EN</button></div></nav></header>
-<main><div class="hero"><div><div class="eyebrow">Персональное портфолио</div><h1>KURENO<span>MIYA.</span></h1><p class="lead">Создаю цифровые проекты на стыке разработки, игровых миров и визуального дизайна. Экспериментирую, учусь и воплощаю идеи в жизнь.</p><a class="btn" href="#workshop">Смотреть работы</a></div></div>
-<section class="workshop" id="workshop">
-<h2>Работы в Steam Workshop</h2>
-<ul class="work-list">
-<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3833032296" target="_blank" rel="noopener noreferrer"><span>Публикация в Steam Workshop</span><span class="work-id">#3833032296</span></a></li>
-<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3829588827" target="_blank" rel="noopener noreferrer"><span>Публикация в Steam Workshop</span><span class="work-id">#3829588827</span></a></li>
-</ul></section>
-<section class="about" id="about"><div><div class="eyebrow">About me</div><h2>Идеи превращаю<br>в проекты.</h2><p>Я Кирилл, также известный как Kurenomiya. Мне интересны программирование, игровые сообщества, кастомизация и цифровая графика. Люблю искать собственные решения и постепенно улучшать результат.</p></div><div><div class="eyebrow">Инструменты и интересы</div><h2>Мой стек</h2><div class="skills"><span>Python</span><span>Telegram Bot API</span><span>Ollama</span><span>Game modding</span><span>Текстуры</span><span>Цифровой дизайн</span><span>Minecraft</span><span>Работа с AI</span></div></div></section>
-<section class="contact" id="contact"><div><div class="eyebrow">Contact</div><h2>Давай знакомиться.</h2><p>Мой ник для связи. Ссылки на социальные сети и площадки будут добавлены позже.</p></div><div><div class="handle">@kurenomiya</div><button class="copy" id="copy">Копировать ник</button><span id="feedback" role="status"></span></div></section></main><footer><span>© 2026 KURENOMIYA</span><a href="#">Вернуться наверх</a></footer>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Кирилл, Kurenomiya. Веб, автоматизация, моддинг. Попробуй редактор нашивок и экспортируй свой вариант в SVG или PNG.">
+<meta name="theme-color" content="#191c18">
+<title>Kurenomiya · Портфолио</title>
+<style>/* Kurenomiya — print workshop. The drawing is the hero, not a backdrop. */
+:root {
+  color-scheme:dark;
+  --ink:#191a18; --well:#22231f; --paper:#e9e5d7; --paper-ink:#262824;
+  --type:#f1eee1; --dim:#bfbcad; --rule:#535249; --rule-light:#bab7a8;
+  --signal:#ed9568; --signal-ink:#241b15;
+  --display:"Arial Narrow","Liberation Sans Narrow","Aptos Narrow","Franklin Gothic Medium",Arial,sans-serif;
+  --text:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gut:clamp(1.05rem,4.75vw,5.25rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:1.2rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--type);font:1rem/1.53 var(--text);font-kerning:normal}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+::selection{background:var(--signal);color:var(--signal-ink)}
+img,svg,canvas{max-inline-size:100%}
+.shell{width:min(100% - var(--gut)*2,81rem);margin-inline:auto}
+header{border-bottom:1px solid var(--rule)}
+.nav{min-height:4.15rem;display:flex;align-items:center;justify-content:space-between;gap:1.1rem}
+.wordmark{font:800 1.22rem/1 var(--display);letter-spacing:-.045em;text-decoration:none}
+.navlinks{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(.85rem,2.7vw,2.35rem)}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.925rem}
+.navlinks a:focus-visible,.navlinks a:hover{color:var(--type);text-decoration:underline}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:clamp(1rem,4.6vw,5rem);padding-block:clamp(3.1rem,7.3vw,7.5rem) clamp(2.6rem,6.35vw,6.2rem);position:relative}
+.hero-grid>*,.section-head>*,.workbench>*,.cap-row>*{min-width:0}
+.hero-copy{align-self:center}
+.eyebrow,.tag,.under-stage,.hero-meta figcaption,.hero-meta small{font:500 .78rem/1.5 var(--mono);letter-spacing:.065em}
+.eyebrow{text-transform:uppercase;color:var(--signal);margin:0 0 1.1rem}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display)}
+h1{font-size:clamp(3.45rem,7.3vw,7rem);font-weight:760;letter-spacing:-.055em;line-height:.96;overflow-wrap:break-word}
+h2{font-size:clamp(2.3rem,4.4vw,4.15rem);font-weight:700;letter-spacing:-.048em;line-height:1.02}
+h3{font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.15;letter-spacing:-.018em}
+.lede{margin-block:1.15rem 1.65rem;max-width:48ch;color:var(--dim);font-size:clamp(1.04rem,1.42vw,1.22rem);line-height:1.53}
+.hero-meta{align-self:end;color:var(--dim);max-width:100%}
+.hero-meta svg,.hero-meta img{display:block;width:100%;height:auto}
+.hero-meta figcaption,.hero-meta small{display:block;margin-top:.55rem}
+.action,.editor button[type="submit"],.editor .export{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.63rem 1.05rem;background:var(--signal);border:1px solid var(--signal);color:var(--signal-ink);font:700 .93rem/1.25 var(--text);text-decoration:none;border-radius:0}
+.action.secondary,.action.ghost{color:var(--type);background:transparent;border-color:var(--rule)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:1.2rem 3rem;padding:clamp(1.75rem,4.2vw,4rem) 0 clamp(1.25rem,2.6vw,2.4rem)}
+.section-head .eyebrow{margin-bottom:.55rem}
+.section-head p:not(.eyebrow){max-width:42ch;color:var(--dim)}
+.demo,.capabilities{border-top:1px solid var(--rule)}
+.demo{padding-bottom:clamp(2.6rem,5.6vw,5.4rem)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(16rem,1fr);align-items:stretch;border:1px solid var(--rule);background:var(--well)}
+.stage{display:grid;place-items:center;min-height:clamp(19rem,31vw,30rem);padding:clamp(1rem,3.8vw,3.5rem);background:var(--paper);color:var(--paper-ink);position:relative;overflow:hidden}
+.stage >svg,.stage>img,.stage>canvas,.stage>picture{display:block;max-height:clamp(16rem,29vw,27rem);width:100%;height:100%;object-fit:contain}
+.stage>svg,.stage>canvas{min-width:0}
+.editor{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:1.05rem;padding:clamp(1rem,2.75vw,2.5rem);border-left:1px solid var(--rule)}
+.editor h3{margin-bottom:.15rem}
+.form-row,.editor fieldset{display:grid;gap:.45rem;min-width:0}
+.editor fieldset{padding:0;border:0;margin:0}
+.editor label,.editor legend{font-size:.875rem;line-height:1.4;color:var(--dim)}
+.editor legend{padding:0 0 .4rem}
+.editor input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="color"]),.editor select{min-height:44px;min-width:0;width:100%;background:#191a17;border:1px solid #838175;color:var(--type);border-radius:0;padding:.48rem .7rem}
+.editor input[type="range"]{width:100%;accent-color:var(--signal)}
+.editor input[type="color"]{width:3.1rem;height:2.75rem;padding:2px;border:1px solid var(--rule);background:transparent}
+.options{display:flex;align-items:stretch;flex-wrap:wrap;gap:.35rem}
+.option,.editor button:not(.action):not(.export):not([type="submit"]){font:500 .89rem/1.3 var(--text);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.45rem .65rem;background:transparent;color:var(--type);border:1px solid #78776a;border-radius:0;text-align:center}
+.option[aria-pressed="true"],.option[aria-checked="true"],.option.selected,.option.is-active,.option:has(input:checked),.editor button[aria-pressed="true"]{color:var(--type);border-color:var(--signal);outline:1px solid var(--signal);outline-offset:-2px;background:#302a23}
+.editor .option:focus-visible,.editor button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.editor .action,.editor .export{align-self:stretch}
+.under-stage{display:flex;justify-content:space-between;align-items:baseline;gap:.55rem 1.2rem;flex-wrap:wrap;color:var(--dim);padding:.75rem 0}
+.tag{color:var(--dim)}
+.capabilities{padding-bottom:clamp(2.2rem,4vw,4rem)}
+.cap-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem 2rem;align-items:baseline;border-top:1px solid var(--rule);padding:1.05rem 0}
+.cap-row p,.cap-row dd{max-width:57ch;color:var(--dim)}
+footer{border-top:1px solid var(--rule);padding-block:1.4rem 1.85rem;color:var(--dim);font-size:.94rem}
+footer.shell,footer>.shell{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.2rem}
+footer a{color:var(--type)}
+[hidden]{display:none!important}
+.sr-only,.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:1650px){.hero-grid{padding-block:6.25rem 5.2rem}}
+@media(max-width:850px){.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.3rem}.workbench{grid-template-columns:minmax(0,1.5fr) minmax(14rem,1fr)}.section-head{align-items:start}}
+@media(max-width:680px){
+  .nav{min-height:3.65rem}.navlinks{gap:.7rem}.navlinks a{font-size:.88rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.55rem;padding-block:2.65rem 2.4rem}
+  h1{font-size:clamp(2.85rem,10vw,4.2rem);line-height:.99;letter-spacing:-.048em}
+  .hero-meta{justify-self:stretch}.hero-meta svg,.hero-meta img{max-height:13rem;object-fit:contain}
+  .section-head{display:grid;gap:.75rem}.workbench{grid-template-columns:1fr}
+  .stage{min-height:15rem;padding:1rem}.stage>svg,.stage>canvas,.stage>img{max-height:19rem}
+  .editor{border-left:0;border-top:1px solid var(--rule);padding:1.15rem;gap:.9rem}
+  .cap-row{grid-template-columns:1fr;gap:.28rem}.under-stage{font-size:.72rem}
+}
+@media(max-width:390px){.nav{flex-wrap:wrap;gap:.25rem;padding-block:.65rem}.wordmark{font-size:1.12rem}.options{gap:.25rem}.option{padding-inline:.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-<script>
-document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('kurenomiya');document.querySelector('#feedback').textContent=' Скопировано'}catch{document.querySelector('#feedback').textContent=' Ник: kurenomiya'}};
-</script><script>
-const enPairs=[
-['Работы','Work'],['Обо мне','About'],['Контакты','Contact'],
-['Персональное портфолио','Personal portfolio'],
-['Создаю цифровые проекты на стыке разработки, игровых миров и визуального дизайна. Экспериментирую, учусь и воплощаю идеи в жизнь.','I create digital projects at the intersection of development, gaming and visual design. I experiment, learn and bring ideas to life.'],
-['Смотреть работы','View work'],['Работы в Steam Workshop','Steam Workshop publications'],
-['Публикация в Steam Workshop','Steam Workshop entry'],
-['Идеи превращаю','Turning ideas'],['в проекты.','into projects.'],['Я Кирилл, также известный как Kurenomiya. Мне интересны программирование, игровые сообщества, кастомизация и цифровая графика. Люблю искать собственные решения и постепенно улучшать результат.','I am Kirill, also known as Kurenomiya. I enjoy programming, game communities, customization and digital art. I like finding my own solutions and improving them over time.'],['Инструменты и интересы','Tools and interests'],['Мой стек','My stack'],['Текстуры','Textures'],['Цифровой дизайн','Digital design'],['Работа с AI','AI tools'],['Давай знакомиться.','Let’s connect.'],['Мой ник для связи. Ссылки на социальные сети и площадки будут добавлены позже.','My handle. Social links will be added later.'],['Копировать ник','Copy handle'],['Вернуться наверх','Back to top']
-];
-const translations=new Map(enPairs),reverse=new Map(enPairs.map(([a,b])=>[b,a]));let language='ru';
-function setLanguage(lang){language=lang;const dict=lang==='en'?translations:reverse;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(node.parentElement.closest('script,style'))continue;const t=node.nodeValue.trim();if(dict.has(t))node.nodeValue=node.nodeValue.replace(t,dict.get(t))}document.documentElement.lang=lang;document.querySelector('#language').textContent=lang==='en'?'RU':'EN';try{localStorage.setItem('portfolioLanguage',lang)}catch{}}
-document.querySelector('#language').onclick=()=>setLanguage(language==='ru'?'en':'ru');try{if(localStorage.getItem('portfolioLanguage')==='en')setLanguage('en')}catch{}
-const topButton=document.querySelector('.top-button');addEventListener('scroll',()=>topButton.classList.toggle('show',scrollY>450),{passive:true});topButton.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-
-</script></body></html>
+.hero{border-bottom:1px solid var(--rule)}
+.hero-grid{align-items:center}
+.hero-copy h1 span{color:var(--signal)}
+.hero-art{margin:0;min-width:0}
+#patch-hero svg,#patch-preview svg{width:100%;height:auto;display:block}
+#patch-hero svg{max-height:27rem}
+.hero-meta{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;font:500 .78rem/1.5 var(--mono);border-top:1px solid var(--rule);padding-top:.75rem}
+.stage{align-content:center;gap:.35rem}
+.stage #patch-preview{width:min(100%,32rem)}
+.stage .under-stage{width:100%;color:#484a42;padding:0;align-self:end}
+.skip{position:absolute;z-index:5;top:.5rem;left:.5rem;transform:translateY(-200%);background:var(--paper);color:var(--paper-ink);padding:.5rem}
+.skip:focus{transform:none}
+.swatch{width:.82rem;height:.82rem;border:1px solid #aaa195;display:inline-block}
+.swatch.ember{background:#e9966e}.swatch.lichen{background:#aabd80}.swatch.ice{background:#a5c9d4}
+#label-hint,#patch-status{color:var(--dim);font-size:.875rem}
+#patch-status:empty{display:none}
+.cap-row{grid-template-columns:minmax(8rem,1fr) minmax(0,2fr) minmax(7rem,.72fr)}
+.cap-row dt{font-weight:730;font-size:1.15rem}
+.cap-row .tag{justify-self:end;text-align:right}
+@media(max-width:680px){
+ #patch-hero svg{max-height:16rem}
+ .cap-row{grid-template-columns:1fr}
+ .cap-row .tag{justify-self:start;text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="site-header">
+<nav class="shell nav" aria-label="Навигация">
+<a class="wordmark" href="#" aria-label="Kurenomiya, начало страницы"><span>KURENOMIYA</span></a>
+<div class="navlinks"><a href="#demo">Редактор</a><a href="#skills">Навыки</a><a href="#contact">Контакт</a></div>
+</nav>
+</header>
+<main id="content">
+<section class="hero" aria-labelledby="hero-title">
+<div class="shell hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Кирилл / Kurenomiya</p>
+<h1 id="hero-title">От идеи<br>до прототипа<span>.</span></h1>
+<p class="lede">Делаю небольшие веб-инструменты, пишу ботов и работаю с текстурами для Arma 3.</p>
+<a class="action hero-action" href="#demo">Открыть редактор</a>
+</div>
+<figure class="hero-art">
+<div id="patch-hero" aria-hidden="true"></div>
+<figcaption class="hero-meta"><span>Редактор нашивок</span><span>Интерактивное демо</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="demo" id="demo" aria-labelledby="demo-title">
+<div class="shell">
+<div class="section-head">
+<div><p class="eyebrow">Интерактивное демо</p><h2 id="demo-title">Редактор нашивок</h2></div>
+<p class="lede">Выбери знак и палитру, добавь надпись. Готовый вариант можно скачать как картинку или вектор.</p>
+</div>
+<div class="workbench">
+<figure class="stage">
+<div id="patch-preview" aria-label="Предпросмотр нашивки"></div>
+<figcaption class="under-stage"><span>Предпросмотр</span><span>960 × 760</span></figcaption>
+</figure>
+<div class="editor" aria-label="Настройки нашивки">
+<fieldset class="form-row">
+<legend>Знак</legend>
+<div class="options">
+<button class="option" type="button" data-mark="ridge" aria-pressed="true">Хребет</button>
+<button class="option" type="button" data-mark="orbit" aria-pressed="false">Орбита</button>
+<button class="option" type="button" data-mark="wave" aria-pressed="false">Волна</button>
+</div>
+</fieldset>
+<fieldset class="form-row">
+<legend>Палитра</legend>
+<div class="options">
+<button class="option" type="button" data-palette="ember" aria-pressed="true"><span class="swatch ember" aria-hidden="true"></span>Медь</button>
+<button class="option" type="button" data-palette="lichen" aria-pressed="false"><span class="swatch lichen" aria-hidden="true"></span>Мох</button>
+<button class="option" type="button" data-palette="ice" aria-pressed="false"><span class="swatch ice" aria-hidden="true"></span>Лёд</button>
+</div>
+</fieldset>
+<div class="form-row label-row"><label for="patch-label">Надпись</label><input id="patch-label" maxlength="14" value="KURENOMIYA" autocomplete="off" spellcheck="false" aria-describedby="label-hint"><small id="label-hint">До 14 символов</small></div>
+<div class="options exports"><button class="action" type="button" data-export="png">Скачать PNG</button><button class="action secondary" type="button" data-export="svg">Скачать SVG</button></div>
+<p id="patch-status" role="status" aria-live="polite"></p>
+<noscript><p>Для работы редактора нужен JavaScript.</p></noscript>
+</div>
+</div>
+</div>
+</section>
+<section class="skills" id="skills" aria-labelledby="skills-title">
+<div class="shell">
+<div class="section-head"><div><p class="eyebrow">Навыки</p><h2 id="skills-title">С чем работаю</h2></div></div>
+<dl class="capabilities">
+<div class="cap-row"><dt>Веб</dt><dd>Одностраничные сайты и небольшие веб-инструменты. В редакторе выше можно менять параметры и сохранять результат прямо в браузере.</dd><dd class="tag">HTML / CSS / JS</dd></div>
+<div class="cap-row"><dt>Автоматизация</dt><dd>Боты для Telegram и скрипты для рутинных задач.</dd><dd class="tag">Python / Telegram API</dd></div>
+<div class="cap-row"><dt>Моддинг</dt><dd>Игровые предметы и варианты текстур для Arma 3.</dd><dd class="tag">Arma 3 Tools</dd></div>
+</dl>
+</div>
+</section>
+</main>
+<footer id="contact"><div class="shell footer-inner"><span>@kurenomiya</span><a href="https://github.com/kurenomiya">Профиль на GitHub</a></div></footer>
+<script>/* Kurenomiya · Patch workshop. Self-contained; artwork is generated locally. */
+(function (root) {
+  'use strict';
+  const palettes = {
+    ember:  {base:'#252a26', edge:'#121612', stitch:'#85877a', line:'#ebe6cf', accent:'#e88551'},
+    lichen: {base:'#3a463a', edge:'#1e2921', stitch:'#91977b', line:'#ede9d1', accent:'#bace80'},
+    ice:    {base:'#243440', edge:'#16232a', stitch:'#83939a', line:'#e3ecde', accent:'#91c3cd'}
+  };
+  const names = {ridge:'Хребет', orbit:'Орбита', wave:'Волна'};
+  const defaultState = {mark:'ridge',palette:'ember',label:'KURENOMIYA'};
+  const shell = 'M101 42H379L430 92V273L384 323H96L50 273V92Z';
+  const edge = 'M105 52H375L419 96V269L379 312H101L61 269V96Z';
+  function cleanLabel(value) {
+    return Array.from(String(value ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '')).slice(0,14).join('').trim();
+  }
+  function xml(s) {return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
+  function direction(s){ return Array.from(String(s)).some(c=>/[\u0590-\u08ff]/.test(c))?'rtl':'ltr'; }
+  function signature(label,c) {
+    if(!label) return '';
+    const n=Array.from(label).length, size=n>11?22:n>8?25:28;
+    return '<text x="240" y="286" text-anchor="middle" direction="'+direction(label)+'" fill="'+c.line+'" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="'+size+'" letter-spacing="2">'+xml(label)+'</text>';
+  }
+  function design(mark,c,scope) {
+    const a=c.accent,l=c.line,b=c.base;
+    if(mark==='ridge') return `
+      <circle cx="299" cy="127" r="32" fill="${a}"/>
+      <g fill="none" stroke="${l}" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M92 219 169 143 185 157 226 91 291 175 318 153 389 219" stroke-width="7"/>
+        <path d="m169 143 15 34 14-10 14 6 14-23 13 3-13-62m65 84 15 16 12-38" stroke-width="3"/>
+        <path d="m111 220 58-48m-32 48 32-27m-4 27 42-38m-10 38 40-35m-12 35 29-19m8 19 14-10m47-28 43 38" stroke-width="2.6"/>
+      </g>`;
+    if(mark==='orbit') return `
+      <g transform="rotate(-23 240 158)">
+        <ellipse cx="240" cy="158" rx="120" ry="38" fill="none" stroke="${l}" stroke-width="4"/>
+        <circle cx="240" cy="158" r="57" fill="${l}"/>
+        <g clip-path="url(#${scope}-planet)" fill="none" stroke="${b}" stroke-width="3.2">
+          <path d="M198 110q43 16 85-6m-94 18q47 20 100-4m-102 18q48 19 110-4m-112 18q55 19 115-4m-115 18q57 18 115-3m-114 17q51 20 111-2m-100 16q44 17 96 1"/>
+        </g>
+        <path d="M120 158a120 38 0 0 0 240 0" fill="none" stroke="${b}" stroke-width="13"/>
+        <path d="M120 158a120 38 0 0 0 240 0" fill="none" stroke="${a}" stroke-width="7"/>
+        <circle cx="353" cy="134" r="7" fill="${a}"/>
+      </g>`;
+    return `
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 191c26 1 43-7 61-28 30-34 51-65 86-65 37 0 58 26 52 49-7-12-18-18-30-14-13 5-15 18-3 31 16 18 49 24 118 16" stroke="${l}" stroke-width="7"/>
+        <path d="M96 201c38 3 55-10 77-37 27-32 44-53 70-56 16-2 28 3 39 13M104 212c40 3 61-13 82-39 22-26 36-45 63-48M128 220c32-4 52-20 72-44 13-16 21-26 34-32" stroke="${l}" stroke-width="3"/>
+        <path d="M229 155c-1 35 35 61 85 61 26 1 46-2 66-6m-142-59c-2 26 25 52 74 53 24 1 48-1 69-6m-132-47c0 20 22 40 61 42 21 2 47 0 70-5" stroke="${a}" stroke-width="4"/>
+      </g>`;
+  }
+  function renderSVG(raw={},id='export'){
+    const mark=Object.hasOwn(names,raw.mark)?raw.mark:defaultState.mark;
+    const c=Object.hasOwn(palettes,raw.palette)?palettes[raw.palette]:palettes.ember;
+    const label=cleanLabel(raw.label ?? defaultState.label), scope='kw-'+String(id).replace(/[^a-z0-9_-]/gi,'');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 480 380" role="img" aria-labelledby="${scope}-title" preserveAspectRatio="xMidYMid meet"><title id="${scope}-title">Нашивка «${names[mark]}»${label?' · '+xml(label):''}</title>
+      <defs><pattern id="${scope}-weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="m0 1 1-1m0 4 3-3" stroke="${c.line}" stroke-width=".65" opacity=".14"/></pattern><clipPath id="${scope}-planet"><circle cx="240" cy="158" r="57"/></clipPath></defs>
+      <path d="${shell}" fill="${c.edge}" stroke="${c.edge}" stroke-width="12" stroke-linejoin="round"/>
+      <path d="${shell}" fill="${c.base}" stroke="${c.stitch}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="${shell}" fill="url(#${scope}-weave)"/>
+      <path d="${edge}" fill="none" stroke="${c.line}" opacity=".72" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="3.6 3.8"/>
+      <path d="M91 240h298" stroke="${c.stitch}" stroke-width="1.5"/>
+      ${design(mark,c,scope)}${signature(label,c)}</svg>`;
+  }
+  function mount(doc) {
+    const preview=doc.getElementById('patch-preview'),input=doc.getElementById('patch-label');
+    if(!preview || !input || preview.dataset.patchMounted) return false;
+    preview.dataset.patchMounted='true';
+    const state={...defaultState,label:input.value},status=doc.getElementById('patch-status');
+    const hero=doc.getElementById('patch-hero');
+    const choices=Array.from(doc.querySelectorAll('[data-mark],[data-palette]'));
+    function draw(){
+      preview.innerHTML=renderSVG(state,'preview');
+      if(hero) hero.innerHTML=renderSVG(state,'hero');
+      choices.forEach(el=>{const on=el.dataset.mark?state.mark===el.dataset.mark:state.palette===el.dataset.palette;el.setAttribute('aria-pressed',String(on));el.classList.toggle('is-active',on);});
+    }
+    function note(value){if(status)status.textContent=value}
+    choices.forEach(el=>el.addEventListener('click',()=>{if(Object.hasOwn(names,el.dataset.mark))state.mark=el.dataset.mark;if(Object.hasOwn(palettes,el.dataset.palette))state.palette=el.dataset.palette;draw();note('');}));
+    input.addEventListener('input',()=>{state.label=input.value;draw();note('');});
+    function save(blob,name){
+      const url=URL.createObjectURL(blob),link=doc.createElement('a');
+      link.href=url;link.download=name;doc.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
+    doc.querySelectorAll('[data-export]').forEach(btn=>btn.addEventListener('click',async()=>{
+      const fmt=btn.dataset.export;if(!['svg','png'].includes(fmt))return;
+      const name='kurenomiya-'+state.mark+'-'+state.palette+'.'+fmt;
+      const svg=new Blob([renderSVG(state)],{type:'image/svg+xml;charset=utf-8'});
+      if(fmt==='svg'){save(svg,name);note('SVG готов к скачиванию.');return;}
+      btn.disabled=true;const source=URL.createObjectURL(svg);
+      try{
+        const img=new Image();await new Promise((ok,bad)=>{img.onload=ok;img.onerror=bad;img.src=source;});
+        const canvas=doc.createElement('canvas');canvas.width=960;canvas.height=760;
+        const ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas');
+        ctx.drawImage(img,0,0,960,760);
+        const png=await new Promise((ok,bad)=>canvas.toBlob(b=>b?ok(b):bad(Error('PNG')),'image/png'));
+        save(png,name);note('PNG 960 × 760 готов к скачиванию.');
+      }catch{note('Не удалось подготовить PNG. Попробуй скачать SVG.');}
+      finally{btn.disabled=false;URL.revokeObjectURL(source);}
+    }));
+    draw();return true;
+  }
+  const api={renderSVG,mount,cleanLabel};if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  if(root&&root.document){root.PatchWorkshop=api;if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>mount(root.document),{once:true});else mount(root.document);}
+})(typeof window==='undefined'?null:window);
+</script>
+</body>
+</html>
