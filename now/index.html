@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Now · Kurenomiya</title><meta name="description" content="What Kirill (Kurenomiya) is focusing on now.">
+<style>
+*{box-sizing:border-box}
+:root{scrollbar-gutter:stable;color-scheme:light;--bg:#f5f6f8;--panel:#e9edf4;--ink:#252833;--muted:#505a6d;--rule:#c9ced7;--link:#284f83;--racing:#1c2127;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.04rem/1.65 "Segoe UI",Arial,sans-serif}
+.layout{width:min(72rem,calc(100% - 3.75rem));margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(2rem,7vw,7.8rem)}
+a{color:var(--link);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:2px solid #284f83;outline-offset:4px}
+p,h1,h2,h3,figure{margin:0}.skip{position:absolute;top:-10rem;left:1rem;background:var(--bg);padding:.5rem}.skip:focus{top:.5rem}
+aside{min-width:0;padding:4.7rem 0 2rem}aside>div{position:sticky;top:3.4rem}
+.identity{display:block;color:var(--ink);font-weight:750;font-size:1.28rem;text-decoration:none;letter-spacing:-.04em}
+.aside-intro{margin:.5rem 0 1.8rem;max-width:22ch;color:var(--muted);font-size:.94rem}
+nav{display:grid;gap:.45rem;margin:0 0 1.25rem}
+nav a{color:var(--ink);font-size:.97rem;text-decoration:none;padding:.35rem .7rem;border-left:2px solid transparent}
+nav a[aria-current]{background:var(--panel);border-color:var(--link);font-weight:650}
+nav a:hover{text-decoration:underline}
+.links{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.92rem;padding-left:.7rem}
+main{min-width:0;padding:4.35rem 0 2.4rem}
+section{padding:2.2rem 0;border-top:1px solid var(--rule)}
+section:first-child{padding-top:0;border-top:0}
+.kicker,.stamp,.stack{font:500 .84rem/1.45 var(--mono);letter-spacing:.025em}
+.kicker{color:var(--link);margin-bottom:.55rem;text-transform:uppercase}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.038em}
+h1{font-size:clamp(2.65rem,6.6vw,4.7rem);margin-bottom:.95rem;text-wrap:balance}
+h2{font-size:clamp(1.75rem,4vw,2.55rem);margin-bottom:.75rem}
+h3{font-size:1.125rem}
+.lede{max-width:61ch;margin-bottom:.75rem;font-size:1.12rem}
+p+p{margin-top:.65rem}
+.muted{color:var(--muted)}
+details{margin-top:.95rem}summary{cursor:pointer;width:fit-content;color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+details p{max-width:62ch;margin:.65rem 0 0}
+.tech{margin:0}.tech>div{display:grid;grid-template-columns:9rem 1fr;gap:.6rem 1.1rem;padding:.7rem 0;border-top:1px solid var(--rule)}
+.tech>div:first-child{border-top:0}.tech dt{font-weight:680}.tech dd{margin:0;color:var(--muted)}
+.entry{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:.9rem 1.1rem;align-items:start}
+.entry>div{min-width:0}.entry .stamp{color:var(--muted)}
+.entry p{margin-top:.22rem}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,1.05fr);border:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.work-copy{padding:1.2rem}.work-copy h3{margin:.25rem 0 .4rem}.work-copy p{color:var(--muted)}
+.work-copy .more{display:inline-block;margin-top:.65rem;text-decoration:underline;color:var(--link)}
+.work figure{display:grid;place-items:center;min-height:145px;background:var(--racing);color:#edece7;padding:.7rem}
+.work svg{width:100%;height:auto;max-height:160px}.smaller{margin-top:1rem}
+footer{padding-top:1.05rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.89rem}
+@media(max-width:850px){.layout{gap:2rem;grid-template-columns:180px minmax(0,1fr)}}
+@media(max-width:680px){.layout{display:block;width:calc(100% - 2rem)}aside{padding:1rem 0 .75rem;border-bottom:1px solid var(--rule)}aside>div{position:static}.identity{font-size:1.12rem}.aside-intro{margin:.15rem 0 .5rem;max-width:none}.links{padding-left:0}nav{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:0 0 .4rem}nav a{padding:.12rem .35rem;font-size:.91rem}main{padding-top:1.8rem}.tech>div{grid-template-columns:6.3rem 1fr}.entry{grid-template-columns:1fr;gap:.2rem}.work{grid-template-columns:1fr}.work figure{min-height:125px}}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .page-content{view-transition-name:portfolio-content}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none}
+  ::view-transition-old(root),::view-transition-old(portfolio-content){opacity:0}
+  ::view-transition-group(portfolio-content){animation:none}
+  ::view-transition-new(portfolio-content){animation:portfolio-enter 185ms ease-out both}
+  @keyframes portfolio-enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+</style><link rel="stylesheet" href="/assets/social.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<div class="layout"><aside><div>
+<a class="identity" href="/">kurenomiya</a>
+<p class="aside-intro">Kirill / C#, JavaScript, Python</p>
+<nav aria-label="Navigation"><a href="/">Home</a><a href="/about/">About me</a><a href="/now/" aria-current="page">Now</a></nav>
+
+</div></aside>
+<main id="content">
+<div class="page-content">
+<section aria-labelledby="now-title">
+<h1 id="now-title">Now</h1>
+<p class="muted">Updated 21 December 2026</p>
+</section>
+<section aria-labelledby="study">
+<h2 id="study">Finishing the semester</h2>
+<p>I’m wrapping up the semester in Information Systems and Technologies at Polessky State University.</p>
+</section>
+<section aria-labelledby="site">
+<h2 id="site">Putting this site together</h2>
+<p>I’m using this site to show work I can actually explain and point to. That includes my GitHub projects and what my teams explored at two hackathons.</p>
+</section>
+<section aria-labelledby="search">
+<h2 id="search">Looking for my first developer role</h2>
+<p>I’m looking primarily for a junior software development role. I’m also open to entry-level systems administration.</p>
+</section>
+</div>
+<footer aria-label="Social links"><div class="social-links"><a href="https://github.com/kurenomiya" aria-label="GitHub" title="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.93.14-.73.39-1.22.7-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.43-2.24 1.15-3.03-.11-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.8 1.15 3.03 0 4.33-2.64 5.27-5.15 5.55.4.36.77 1.04.77 2.09v3.08c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a><a href="https://t.me/Kurenomiya" aria-label="Telegram" title="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.2 2.4 10.7c-1.3.5-1.3 1.2-.2 1.5l5 1.6 1.9 5.9c.2.7.1 1 .8 1 .5 0 .7-.2 1-.5l2.4-2.4 5 3.7c.9.5 1.5.2 1.7-.8l3.3-15.5c.3-1.3-.4-1.8-1.5-2Zm-2.7 4L9.6 15.8l-.4 3.7-1.4-4.9 10.8-7.9c.5-.3.9-.1.5.5Z"/></svg></a><a href="https://www.tiktok.com/@kurenomiya" aria-label="TikTok" title="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 1.1c.3 2.4 1.7 4.2 4.5 4.4v3.4a8.6 8.6 0 0 1-4.4-1.4v7.4a6.7 6.7 0 1 1-6-6.7v3.5a3.3 3.3 0 1 0 2.5 3.2V1.1h3.4Z"/></svg></a></div></footer>
+</main></div></body></html>
